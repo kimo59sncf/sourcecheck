@@ -5,6 +5,7 @@ import { BullModule } from '@nestjs/bullmq';
 import { UrlValidationModule } from './url-validation/url-validation.module';
 import { AnalysisModule } from './analysis/analysis.module';
 import { AuthModule } from './auth/auth.module';
+import { ConnectorsModule } from './connectors/connectors.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { AuthModule } from './auth/auth.module';
     UrlValidationModule,
     AnalysisModule,
     AuthModule,
+    ConnectorsModule,
   ],
 })
 export class AppModule {}
