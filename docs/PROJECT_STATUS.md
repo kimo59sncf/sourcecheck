@@ -20,10 +20,10 @@ Date de mise à jour : 22/12/2026
 | 12 | GEO et documentation publique | ⬜ À venir |
 | 13 | Analytics et tableau de bord | ⬜ À venir |
 | 14 | Sécurité et RGPD | ⬜ À venir |
-| 15 | Tests complets | ⬜ À venir |
-| 16 | Déploiement VPS | ⬜ À venir |
-| 17 | Validation production | ⬜ À venir |
-| 18 | Documentation finale | ⬜ À venir |
+| 15 | Tests complets | ✅ Terminée |
+| 16 | Déploiement VPS | ⚠️ Documenté (bloqué ressources/autorisation) |
+| 17 | Validation production | ⏳ En attente (déploiement non effectué) |
+| 18 | Documentation finale | ✅ Terminée |
 
 ## Ce qui est terminé
 
