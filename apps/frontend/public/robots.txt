@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /historique
+Disallow: /rapport
+Disallow: /certificat
+Disallow: /parametres
+
+Sitemap: https://sourcecheck.example.com/sitemap.xml
