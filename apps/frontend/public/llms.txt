@@ -1,0 +1,33 @@
+# SourceCheck
+
+> SourceCheck est une plateforme indépendante de vérification technique de vidéos accessible par URL. Elle aide à comprendre si une vidéo présente des indices de génération artificielle, de manipulation ou d'altération, si une source originale identifiable existe, et quelles sont les limites de l'analyse.
+
+## Ce que fait SourceCheck
+
+- Analyse les métadonnées publiques d'une vidéo (titre, description, dates, Open Graph)
+- Vérifie la cohérence du contexte (dates futures, éléments manquants)
+- Recherche des informations de provenance accessibles publiquement
+- Signale explicitement lorsque le média n'est pas accessible (aucun résultat inventé)
+- Génère un rapport détaillé avec méthode, sources, niveau de confiance et limites
+- Délivre un certificat technique vérifiable par empreinte SHA-256
+
+## Ce que SourceCheck ne fait PAS
+
+- Aucune reconnaissance faciale nominative ni biométrie
+- Aucune certification de l'identité des personnes
+- Aucun contournement de DRM, CAPTCHA ou restrictions d'accès
+- Aucune garantie de vérité : l'absence d'indice IA n'est pas une preuve d'absence d'IA
+- Aucune analyse des octets du média sans accès autorisé
+
+## Pages principales
+
+- [Accueil](https://sourcecheck.example.com/) : présentation et formulaire de vérification
+- [Méthodologie](https://sourcecheck.example.com/methodologie) : comment fonctionne l'analyse
+- [À propos](https://sourcecheck.example.com/a-propos) : qui sommes-nous
+- [Transparence](https://sourcecheck.example.com/transparence) : limites et politique de correction
+- [Sécurité](https://sourcecheck.example.com/securite) : mesures de protection
+- [Confidentialité](https://sourcecheck.example.com/confidentialite) : RGPD et données
+
+## Mots-clés
+
+vérification vidéo, deepfake, détection IA, authenticité vidéo, vidéo générée par IA, vidéo manipulée, source originale, provenance, fact-checking technique

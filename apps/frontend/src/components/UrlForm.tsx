@@ -12,10 +12,29 @@ interface ValidationResult {
   reason?: string;
 }
 
+interface AnalysisResponse {
+  jobId: string;
+  videoId: string;
+  status: string;
+  platform: string | null;
+  supported: boolean;
+}
+
+/** Envoie un événement analytics Umami si configuré (aucune donnée personnelle). */
+function trackEvent(name: string, data?: Record<string, unknown>) {
+  if (typeof window !== 'undefined') {
+    const w = window as unknown as {
+      umami?: { track: (n: string, d?: Record<string, unknown>) => void };
+    };
+    w.umami?.track(name, data);
+  }
+}
+
 export function UrlForm() {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ValidationResult | null>(null);
+  const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -23,21 +42,36 @@ export function UrlForm() {
     setLoading(true);
     setError(null);
     setResult(null);
+    setAnalysis(null);
 
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-      const response = await fetch(`${apiUrl}/api/v1/url-validation/validate`, {
+
+      // 1. Lancer l'analyse (le backend valide l'URL et vérifie la sécurité SSRF)
+      trackEvent('analysis_started');
+      const response = await fetch(`${apiUrl}/api/v1/analysis`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
       });
 
       if (!response.ok) {
-        throw new Error(`Erreur ${response.status}`);
+        const body = (await response.json().catch(() => null)) as
+          | { message?: string }
+          | null;
+        trackEvent('analysis_failed', { status: response.status });
+        throw new Error(body?.message ?? `Erreur ${response.status}`);
       }
 
-      const data = (await response.json()) as ValidationResult;
-      setResult(data);
+      const data = (await response.json()) as AnalysisResponse;
+      setAnalysis(data);
+      trackEvent('analysis_completed', {
+        platform: data.platform ?? 'unknown',
+        supported: data.supported,
+      });
+      if (!data.supported) {
+        trackEvent('analysis_access_limited');
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Une erreur est survenue.',
@@ -67,7 +101,7 @@ export function UrlForm() {
           disabled={loading}
           className="rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? 'Vérification…' : 'Vérifier'}
+          {loading ? 'Analyse en cours…' : 'Analyser'}
         </button>
       </form>
 
@@ -77,29 +111,28 @@ export function UrlForm() {
         </p>
       )}
 
-      {result && (
+      {analysis && (
         <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm">
-          {result.valid ? (
-            <div className="space-y-1">
-              <p className="font-medium text-slate-900">
-                {result.supported
-                  ? `Plateforme détectée : ${result.platform}`
-                  : 'URL valide mais plateforme non supportée'}
-              </p>
-              <p className="text-slate-600">
-                Sécurité SSRF : {result.safe ? 'URL sûre' : 'URL bloquée'}
-              </p>
-              {result.normalized && (
-                <p className="break-all text-slate-500">
-                  Normalisée : {result.normalized}
-                </p>
-              )}
-            </div>
-          ) : (
-            <p className="text-red-700">
-              URL invalide{result.reason ? ` (${result.reason})` : ''}
+          <div className="space-y-1">
+            <p className="font-medium text-slate-900">
+              {analysis.supported
+                ? `Analyse lancée — plateforme : ${analysis.platform}`
+                : 'Analyse lancée — plateforme non supportée (analyse limitée aux métadonnées)'}
             </p>
-          )}
+            <p className="text-slate-600">
+              Statut : {analysis.status} · Identifiant :{' '}
+              <code className="rounded bg-slate-200 px-1">
+                {analysis.jobId}
+              </code>
+            </p>
+            <p className="text-slate-500">
+              Le rapport sera disponible sur{' '}
+              <code className="rounded bg-slate-200 px-1">
+                /api/v1/analysis/{analysis.jobId}/report
+              </code>{' '}
+              une fois l'analyse terminée.
+            </p>
+          </div>
         </div>
       )}
     </div>
