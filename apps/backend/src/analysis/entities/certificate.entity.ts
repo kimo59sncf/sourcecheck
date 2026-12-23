@@ -1,6 +1,5 @@
 import {
   Column,
-  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
@@ -51,6 +50,4 @@ export class Certificate {
   @Column({ name: 'certificate_json', type: 'jsonb', nullable: true })
   certificateJson!: Record<string, unknown> | null;
 
-  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
-  createdAt!: Date;
 }
